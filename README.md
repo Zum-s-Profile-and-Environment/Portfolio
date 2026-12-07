@@ -35,3 +35,24 @@ anything else in the account. The private key lives outside the repo, in
 Because the site is served from the domain root, `astro.config.mjs` must keep
 `base: '/'` and `site: 'https://zums-stuff.github.io'` — a non-root `base` breaks every
 asset URL.
+
+## Archived versions
+
+Previous versions are kept as frozen snapshots and are never rebuilt:
+
+| Version | URL | Snapshot |
+|---|---|---|
+| **v1** (Astro) | https://zums-stuff.github.io/archive/ | repo [`zums-stuff/archive`](https://github.com/zums-stuff/archive), branch `gh-pages` |
+| **v1** (Astro) | https://zum-s-profile-and-environment.github.io/Portfolio/ | branch `legacy-site` of this repo (keeps the original URL alive) |
+
+The source of v1 is preserved in this repository's history at tag **`v1`**
+(`git checkout v1`). To snapshot a new version, build it with a base matching the
+archive path and push the output to the archive repository:
+
+```bash
+npx astro build --base /archive/ --outDir dist-archive
+```
+
+The current live site should link to the archive (a "previous version" link) so the
+history stays discoverable.
+
